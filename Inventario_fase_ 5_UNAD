@@ -1,0 +1,55 @@
+"""Fase 5, problema 3: cantidades de reabastecimiento.
+
+Estudiante: Nelson Ricardo Acevedo L.
+#Grupo: 213022_518
+#Programa: Ingenieria en inteligencia artificial y ciencia de datos
+#Cead: Soata
+Desarrollo de apoyo para revisión, comprensión y sustentación individual.
+"""
+
+# Cada fila: [código, nombre, stock actual, stock mínimo].
+INVENTARIO = [
+    ["A001", "Lápices", 3, 10],
+    ["A002", "Cuadernos", 10, 10],
+    ["A003", "Borradores", 15, 10],
+    ["A004", "Marcadores", 0, 8],
+    ["A005", "Carpetas", 0, 0],
+]
+
+
+def calcular_cantidad_a_pedir(stock_actual, stock_minimo):
+    """Devuelve lo que falta para alcanzar el mínimo, o cero.
+
+    Las existencias se modelan como unidades enteras no negativas.
+    """
+    if type(stock_actual) is not int or type(stock_minimo) is not int:
+        raise TypeError("Las existencias deben ser números enteros.")
+    if stock_actual < 0 or stock_minimo < 0:
+        raise ValueError("Las existencias no pueden ser negativas.")
+
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+
+def generar_informe(inventario):
+    """Recorre la matriz, imprime el informe y retorna [nombre, pedido]."""
+    resultados = []
+    print("INFORME DE REABASTECIMIENTO")
+    print(f"{'Código':<8}{'Artículo':<16}{'Actual':>8}"
+          f"{'Mínimo':>8}{'A pedir':>9}")
+    print("-" * 49)
+
+    for articulo in inventario:
+        codigo, nombre, stock_actual, stock_minimo = articulo
+        cantidad = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
+        resultados.append([nombre, cantidad])
+        print(f"{codigo:<8}{nombre:<16}{stock_actual:>8}"
+              f"{stock_minimo:>8}{cantidad:>9}")
+
+    return resultados
+
+
+if __name__ == "__main__":
+    generar_informe(INVENTARIO)
